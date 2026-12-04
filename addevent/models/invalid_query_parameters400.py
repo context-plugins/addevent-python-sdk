@@ -1,0 +1,22 @@
+from __future__ import annotations
+
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, SdkBaseModel
+from .property_validation_error import PropertyValidationError, PropertyValidationErrorDict
+
+
+class InvalidQueryParameters400(SdkBaseModel):
+    error_id: Optional[str] = UNSET
+    """A UUID which can be used to troubleshoot the error."""
+
+    error_message: Optional[str] = UNSET
+    """Additional information about the error."""
+
+    property_validation_errors: Optional[list[PropertyValidationError]] = UNSET
+
+
+class InvalidQueryParameters400Dict(TypedDict):
+    error_id: NotRequired[str]
+    error_message: NotRequired[str]
+    property_validation_errors: NotRequired[list[PropertyValidationErrorDict]]
